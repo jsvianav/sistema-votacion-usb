@@ -1,0 +1,1038 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Elige la Mascota 2025 | Facultad de Ingeniería USB Cali</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    /* ══════════════════════════════════════════════════
+       VARIABLES Y RESET
+    ══════════════════════════════════════════════════ */
+    :root {
+      --primary:        #1A237E;
+      --primary-light:  #283593;
+      --bg:             #0F172A;
+      --accent:         #FFB300;
+      --accent-light:   #FFD54F;
+      --accent-dark:    #FF8F00;
+      --glass:          rgba(255, 255, 255, 0.04);
+      --glass-hover:    rgba(255, 255, 255, 0.07);
+      --border:         rgba(255, 255, 255, 0.09);
+      --border-accent:  rgba(255, 179, 0, 0.45);
+      --text:           #F8FAFC;
+      --text-muted:     #CBD5E1;
+      --text-dim:       #64748B;
+      --success:        #10B981;
+      --success-bg:     rgba(16, 185, 129, 0.12);
+      --success-border: rgba(16, 185, 129, 0.3);
+      --error:          #EF4444;
+      --error-bg:       rgba(239, 68, 68, 0.12);
+      --error-border:   rgba(239, 68, 68, 0.3);
+      --radius:         18px;
+      --radius-sm:      10px;
+      --shadow-lg:      0 32px 64px rgba(0, 0, 0, 0.55);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      background-image:
+        radial-gradient(ellipse 80% 60% at 10% 0%, rgba(26,35,126,0.45) 0%, transparent 60%),
+        radial-gradient(ellipse 60% 50% at 90% 100%, rgba(255,179,0,0.08) 0%, transparent 60%);
+      animation: fadeBody 0.7s ease-out both;
+    }
+
+    /* ══════════════════════════════════════════════════
+       ANIMACIONES GLOBALES
+    ══════════════════════════════════════════════════ */
+    @keyframes fadeBody  { from { opacity: 0 } to { opacity: 1 } }
+
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(28px) }
+      to   { opacity: 1; transform: translateY(0) }
+    }
+
+    @keyframes popIn {
+      0%  { opacity: 0; transform: scale(0.6) }
+      70% { transform: scale(1.08) }
+      100%{ opacity: 1; transform: scale(1) }
+    }
+
+    @keyframes slideInDown {
+      from { opacity: 0; transform: translateY(-18px) scale(0.96) }
+      to   { opacity: 1; transform: translateY(0) scale(1) }
+    }
+
+    @keyframes spin  { to { transform: rotate(360deg) } }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0) }
+      50%      { transform: translateY(-10px) }
+    }
+
+    @keyframes pulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(255,179,0,0.45) }
+      50%      { box-shadow: 0 0 0 14px rgba(255,179,0,0) }
+    }
+
+    @keyframes livePulse {
+      0%, 100% { opacity: 1 }
+      50%      { opacity: 0.4 }
+    }
+
+    @keyframes shake {
+      0%, 100%{ transform: translateX(0) }
+      20%     { transform: translateX(-8px) }
+      40%     { transform: translateX(8px) }
+      60%     { transform: translateX(-5px) }
+      80%     { transform: translateX(5px) }
+    }
+
+    @keyframes barGrow {
+      from { width: 0% }
+    }
+
+    /* ══════════════════════════════════════════════════
+       LAYOUT
+    ══════════════════════════════════════════════════ */
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 0 20px 60px;
+    }
+
+    /* ══════════════════════════════════════════════════
+       HEADER / HERO
+    ══════════════════════════════════════════════════ */
+    header {
+      text-align: center;
+      padding: 64px 20px 44px;
+      animation: slideUp 0.8s ease-out 0.05s both;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: rgba(255,179,0,0.12);
+      border: 1px solid rgba(255,179,0,0.28);
+      color: var(--accent-light);
+      padding: 5px 14px;
+      border-radius: 100px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 22px;
+    }
+
+    .hero-icon {
+      font-size: 4.5rem;
+      display: block;
+      margin-bottom: 18px;
+      animation: float 3.5s ease-in-out infinite;
+    }
+
+    h1 {
+      font-size: clamp(2.1rem, 5.5vw, 3.6rem);
+      font-weight: 900;
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+      background: linear-gradient(135deg, #fff 30%, var(--accent-light) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 14px;
+    }
+
+    .hero-sub {
+      font-size: 0.98rem;
+      color: var(--text-muted);
+      font-weight: 400;
+      line-height: 1.6;
+    }
+
+    .hero-sub strong {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    /* ══════════════════════════════════════════════════
+       TARJETA PRINCIPAL (GLASSMORPHISM)
+    ══════════════════════════════════════════════════ */
+    .glass-card {
+      background: var(--glass);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border: 1px solid var(--border);
+      border-radius: 26px;
+      padding: 44px 40px;
+      margin-bottom: 28px;
+      box-shadow: var(--shadow-lg), inset 0 1px 0 rgba(255,255,255,0.08);
+    }
+
+    .card-voting  { animation: slideUp 0.8s ease-out 0.15s both; }
+    .card-results { animation: slideUp 0.8s ease-out 0.25s both; }
+
+    /* ══════════════════════════════════════════════════
+       ETIQUETAS DE SECCIÓN
+    ══════════════════════════════════════════════════ */
+    .step-label {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 14px;
+    }
+
+    .step-label::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(to right, rgba(255,179,0,0.25), transparent);
+    }
+
+    /* ══════════════════════════════════════════════════
+       INPUT DE CÓDIGO
+    ══════════════════════════════════════════════════ */
+    .input-group {
+      position: relative;
+      margin-bottom: 8px;
+    }
+
+    .input-icon {
+      position: absolute;
+      left: 16px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 1.15rem;
+      pointer-events: none;
+      line-height: 1;
+    }
+
+    .code-input {
+      width: 100%;
+      background: rgba(255,255,255,0.055);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-sm);
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+      font-size: 1rem;
+      font-weight: 500;
+      padding: 15px 15px 15px 48px;
+      outline: none;
+      transition: border-color 0.25s, background 0.25s, box-shadow 0.25s;
+      letter-spacing: 0.02em;
+    }
+
+    .code-input::placeholder { color: var(--text-dim); }
+
+    .code-input:focus {
+      border-color: var(--accent);
+      background: rgba(255,179,0,0.06);
+      box-shadow: 0 0 0 3px rgba(255,179,0,0.12);
+    }
+
+    .code-input.is-error {
+      border-color: var(--error);
+      background: var(--error-bg);
+      box-shadow: 0 0 0 3px rgba(239,68,68,0.12);
+    }
+
+    .field-msg {
+      display: none;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.78rem;
+      color: var(--error);
+      margin-top: 6px;
+      margin-left: 4px;
+    }
+
+    .field-msg.visible { display: flex; }
+
+    /* ══════════════════════════════════════════════════
+       GRID DE CANDIDATOS
+    ══════════════════════════════════════════════════ */
+    .section-candidates { margin-top: 30px; }
+
+    .candidates-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(155px, 1fr));
+      gap: 14px;
+      margin-bottom: 10px;
+    }
+
+    .c-card {
+      position: relative;
+      background: rgba(255,255,255,0.038);
+      border: 2px solid rgba(255,255,255,0.07);
+      border-radius: var(--radius);
+      padding: 26px 14px 20px;
+      text-align: center;
+      cursor: pointer;
+      user-select: none;
+      transition: transform 0.28s cubic-bezier(.34,1.56,.64,1),
+                  border-color 0.25s, background 0.25s, box-shadow 0.25s;
+      overflow: hidden;
+    }
+
+    .c-card::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(255,179,0,0.07), transparent 60%);
+      opacity: 0;
+      transition: opacity 0.25s;
+    }
+
+    .c-card:hover {
+      transform: translateY(-7px) scale(1.02);
+      border-color: rgba(255,179,0,0.32);
+      box-shadow: 0 16px 48px rgba(0,0,0,0.35), 0 0 0 1px rgba(255,179,0,0.12);
+    }
+
+    .c-card:hover::after  { opacity: 1; }
+
+    .c-card.selected {
+      border-color: var(--accent);
+      background: rgba(255,179,0,0.1);
+      box-shadow: 0 0 36px rgba(255,179,0,0.22), 0 0 0 1px rgba(255,179,0,0.3);
+    }
+
+    .c-card.selected::after { opacity: 1; }
+
+    .c-card.shake { animation: shake 0.45s ease; }
+
+    /* Badge de verificación */
+    .check-badge {
+      position: absolute;
+      top: 9px;
+      right: 9px;
+      width: 22px;
+      height: 22px;
+      background: var(--accent);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.7rem;
+      font-weight: 900;
+      color: #000;
+      opacity: 0;
+      transform: scale(0) rotate(-45deg);
+      transition: all 0.3s cubic-bezier(.34,1.56,.64,1);
+    }
+
+    .c-card.selected .check-badge {
+      opacity: 1;
+      transform: scale(1) rotate(0deg);
+    }
+
+    .c-emoji {
+      font-size: 3rem;
+      display: block;
+      margin-bottom: 10px;
+      transition: transform 0.28s cubic-bezier(.34,1.56,.64,1);
+      line-height: 1;
+    }
+
+    .c-card:hover .c-emoji { transform: scale(1.15); }
+
+    .c-name {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 5px;
+    }
+
+    .c-desc {
+      font-size: 0.69rem;
+      color: var(--text-dim);
+      line-height: 1.45;
+    }
+
+    .candidates-err {
+      display: none;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.78rem;
+      color: var(--error);
+      margin-bottom: 8px;
+    }
+    .candidates-err.visible { display: flex; }
+
+    /* Skeleton loader */
+    .skeleton {
+      background: linear-gradient(90deg,
+        rgba(255,255,255,0.04) 25%,
+        rgba(255,255,255,0.08) 50%,
+        rgba(255,255,255,0.04) 75%);
+      background-size: 200% 100%;
+      animation: shimmer 1.4s infinite;
+      border-radius: var(--radius);
+      height: 160px;
+    }
+    @keyframes shimmer {
+      from { background-position: 200% center }
+      to   { background-position: -200% center }
+    }
+
+    /* ══════════════════════════════════════════════════
+       BOTÓN DE VOTAR
+    ══════════════════════════════════════════════════ */
+    .vote-btn {
+      width: 100%;
+      margin-top: 26px;
+      padding: 17px 32px;
+      background: linear-gradient(135deg, var(--accent) 0%, var(--accent-dark) 100%);
+      color: #000;
+      border: none;
+      border-radius: var(--radius-sm);
+      font-family: 'Inter', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      cursor: pointer;
+      transition: transform 0.25s, box-shadow 0.25s, opacity 0.2s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .vote-btn::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(255,255,255,0.25) 0%, transparent 60%);
+      opacity: 0;
+      transition: opacity 0.25s;
+    }
+
+    .vote-btn:hover:not(:disabled) {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 36px rgba(255,179,0,0.5);
+      animation: pulse 1.8s infinite;
+    }
+
+    .vote-btn:hover:not(:disabled)::before { opacity: 1; }
+    .vote-btn:active:not(:disabled) { transform: translateY(0); }
+
+    .vote-btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+      animation: none;
+    }
+
+    .btn-inner {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      pointer-events: none;
+    }
+
+    .btn-spinner {
+      width: 19px;
+      height: 19px;
+      border: 2.5px solid rgba(0,0,0,0.25);
+      border-top-color: #000;
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+      display: none;
+    }
+
+    .vote-btn.loading .btn-spinner { display: block; }
+    .vote-btn.loading .btn-label   { display: none; }
+
+    /* ══════════════════════════════════════════════════
+       MENSAJE RESULTADO
+    ══════════════════════════════════════════════════ */
+    .result-msg {
+      display: none;
+      margin-top: 22px;
+    }
+
+    .result-msg.visible {
+      display: flex;
+      animation: slideInDown 0.38s cubic-bezier(.34,1.56,.64,1) both;
+    }
+
+    .msg-box {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      padding: 16px 20px;
+      border-radius: var(--radius-sm);
+      font-weight: 600;
+      font-size: 0.93rem;
+      width: 100%;
+    }
+
+    .msg-box.success {
+      background: var(--success-bg);
+      border: 1px solid var(--success-border);
+      color: #6EE7B7;
+    }
+
+    .msg-box.error {
+      background: var(--error-bg);
+      border: 1px solid var(--error-border);
+      color: #FCA5A5;
+    }
+
+    .msg-icon { font-size: 1.6rem; flex-shrink: 0; }
+
+    /* ══════════════════════════════════════════════════
+       SECCIÓN DE RESULTADOS EN VIVO
+    ══════════════════════════════════════════════════ */
+    .results-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+
+    .results-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .live-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 12px;
+      border-radius: 100px;
+      background: var(--success-bg);
+      border: 1px solid var(--success-border);
+      color: #6EE7B7;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .live-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--success);
+      animation: livePulse 1.6s ease-in-out infinite;
+    }
+
+    .total-pill {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 14px;
+      border-radius: 100px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid var(--border);
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .total-pill strong { color: var(--accent); font-weight: 800; }
+
+    /* Filas de resultados */
+    .results-list { display: flex; flex-direction: column; gap: 18px; }
+
+    .r-row {
+      display: grid;
+      grid-template-columns: 2.8rem 1fr auto;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .r-emoji { font-size: 1.9rem; text-align: center; }
+
+    .r-name {
+      font-size: 0.88rem;
+      font-weight: 600;
+      margin-bottom: 7px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .crown { font-size: 1rem; }
+
+    .bar-track {
+      height: 9px;
+      background: rgba(255,255,255,0.06);
+      border-radius: 100px;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      border-radius: 100px;
+      background: linear-gradient(90deg, var(--accent-dark) 0%, var(--accent) 100%);
+      width: 0%;
+      transition: width 0.9s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .r-stats { text-align: right; min-width: 52px; }
+
+    .r-count {
+      display: block;
+      font-size: 1.2rem;
+      font-weight: 900;
+      color: var(--text);
+      line-height: 1;
+    }
+
+    .r-pct {
+      font-size: 0.73rem;
+      color: var(--text-dim);
+    }
+
+    .results-empty {
+      text-align: center;
+      padding: 32px;
+      color: var(--text-dim);
+      font-size: 0.9rem;
+    }
+
+    /* ══════════════════════════════════════════════════
+       FOOTER
+    ══════════════════════════════════════════════════ */
+    footer {
+      text-align: center;
+      padding: 28px 20px;
+      border-top: 1px solid var(--border);
+      color: var(--text-dim);
+      font-size: 0.78rem;
+      line-height: 1.8;
+    }
+
+    /* ══════════════════════════════════════════════════
+       CONFETTI CANVAS
+    ══════════════════════════════════════════════════ */
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 9999;
+      display: none;
+    }
+
+    /* ══════════════════════════════════════════════════
+       RESPONSIVE
+    ══════════════════════════════════════════════════ */
+    @media (max-width: 620px) {
+      .glass-card { padding: 28px 20px; border-radius: 20px; }
+      .candidates-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+      .c-card { padding: 18px 10px 16px; }
+      .c-emoji { font-size: 2.4rem; }
+      h1 { font-size: clamp(1.9rem, 8vw, 2.8rem); }
+    }
+
+    @media (max-width: 360px) {
+      .candidates-grid { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<canvas id="confetti-canvas"></canvas>
+
+<div class="container">
+
+  <!-- ═══════════ HEADER ═══════════ -->
+  <header>
+    <div class="badge">🏛️ &nbsp;Elecciones Estudiantiles 2025</div>
+    <span class="hero-icon">🎓</span>
+    <h1>Elige la Mascota<br>de Ingeniería</h1>
+    <p class="hero-sub">
+      Vota por el símbolo que representará a la<br>
+      <strong>Facultad de Ingeniería · Universidad de San Buenaventura Cali</strong>
+    </p>
+  </header>
+
+  <!-- ═══════════ TARJETA DE VOTACIÓN ═══════════ -->
+  <div class="glass-card card-voting">
+
+    <!-- Paso 1: Código -->
+    <div class="step-label">01 &nbsp;·&nbsp; Identificación del Estudiante</div>
+
+    <div class="input-group">
+      <span class="input-icon">🪪</span>
+      <input
+        id="codigo-input"
+        type="text"
+        class="code-input"
+        placeholder="Ingresa tu código de estudiante"
+        autocomplete="off"
+        maxlength="20"
+        spellcheck="false"
+      />
+    </div>
+    <div id="codigo-err" class="field-msg">⚠️ &nbsp;El código de estudiante es requerido.</div>
+
+    <!-- Paso 2: Candidatos -->
+    <div class="section-candidates">
+      <div class="step-label">02 &nbsp;·&nbsp; Selecciona una Mascota</div>
+      <div id="candidates-wrap">
+        <!-- Skeletons mientras carga -->
+        <div class="candidates-grid" id="skeleton-grid">
+          <div class="skeleton"></div>
+          <div class="skeleton"></div>
+          <div class="skeleton"></div>
+          <div class="skeleton"></div>
+          <div class="skeleton"></div>
+        </div>
+      </div>
+      <div id="candidato-err" class="candidates-err">⚠️ &nbsp;Debes seleccionar una mascota.</div>
+    </div>
+
+    <!-- Botón de voto -->
+    <button id="vote-btn" class="vote-btn" onclick="submitVote()">
+      <div class="btn-inner">
+        <div class="btn-spinner"></div>
+        <span class="btn-label">🗳️ &nbsp;Emitir Voto</span>
+      </div>
+    </button>
+
+    <!-- Mensaje de éxito / error -->
+    <div id="result-msg" class="result-msg">
+      <div id="msg-box" class="msg-box">
+        <span id="msg-icon" class="msg-icon"></span>
+        <span id="msg-text"></span>
+      </div>
+    </div>
+
+  </div><!-- /card-voting -->
+
+  <!-- ═══════════ RESULTADOS EN VIVO ═══════════ -->
+  <div class="glass-card card-results">
+    <div class="results-header">
+      <div class="results-title">📊 &nbsp;Resultados en Vivo</div>
+      <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
+        <span class="live-pill">
+          <span class="live-dot"></span>EN VIVO
+        </span>
+        <span class="total-pill">
+          Total: &nbsp;<strong id="total-count">—</strong>&nbsp; votos
+        </span>
+      </div>
+    </div>
+    <div id="results-list" class="results-list">
+      <div class="results-empty">Cargando resultados…</div>
+    </div>
+  </div>
+
+</div><!-- /container -->
+
+<footer>
+  <p>Sistema de Votación Distribuido &nbsp;·&nbsp; Facultad de Ingeniería USB Cali &nbsp;·&nbsp; 2025</p>
+  <p>Proyecto Sistemas Operativos &amp; Redes de Computadores</p>
+</footer>
+
+<!-- ═══════════════════════════════════════════
+     JAVASCRIPT
+═══════════════════════════════════════════ -->
+<script>
+"use strict";
+
+/* ─── Estado ─── */
+let selectedId = null;
+let candidates  = [];
+let confettiRunning = false;
+
+/* ═══════════════════════════════════════════
+   CANDIDATOS
+═══════════════════════════════════════════ */
+async function loadCandidates() {
+  try {
+    const res = await fetch("/api/candidatos");
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    candidates = await res.json();
+    renderCandidates();
+  } catch (e) {
+    document.getElementById("candidates-wrap").innerHTML =
+      `<p style="color:var(--error);padding:20px 0">
+        ⚠️ Error al cargar candidatos. Recarga la página.
+      </p>`;
+  }
+}
+
+function renderCandidates() {
+  const wrap = document.getElementById("candidates-wrap");
+  wrap.innerHTML = `
+    <div class="candidates-grid">
+      ${candidates.map(c => `
+        <div
+          class="c-card"
+          id="c-${c.id}"
+          role="button"
+          tabindex="0"
+          aria-label="Votar por ${c.nombre}"
+          onclick="pickCandidate(${c.id})"
+          onkeydown="if(event.key==='Enter'||event.key===' ')pickCandidate(${c.id})"
+        >
+          <span class="check-badge" aria-hidden="true">✓</span>
+          <span class="c-emoji">${c.emoji}</span>
+          <div class="c-name">${c.nombre}</div>
+          <div class="c-desc">${c.descripcion || ""}</div>
+        </div>
+      `).join("")}
+    </div>
+  `;
+}
+
+function pickCandidate(id) {
+  selectedId = id;
+  document.querySelectorAll(".c-card").forEach(el => el.classList.remove("selected"));
+  document.getElementById("c-" + id)?.classList.add("selected");
+  document.getElementById("candidato-err").classList.remove("visible");
+}
+
+/* ═══════════════════════════════════════════
+   VOTACIÓN
+═══════════════════════════════════════════ */
+async function submitVote() {
+  /* Limpiar errores previos */
+  const codigoEl = document.getElementById("codigo-input");
+  const codigoErr = document.getElementById("codigo-err");
+  const candidatoErr = document.getElementById("candidato-err");
+  codigoEl.classList.remove("is-error");
+  codigoErr.classList.remove("visible");
+  candidatoErr.classList.remove("visible");
+  hideMsg();
+
+  const codigo = codigoEl.value.trim();
+  let invalid = false;
+
+  if (!codigo) {
+    codigoEl.classList.add("is-error");
+    codigoErr.classList.add("visible");
+    invalid = true;
+  }
+
+  if (!selectedId) {
+    candidatoErr.classList.add("visible");
+    document.querySelectorAll(".c-card").forEach(el => {
+      el.classList.add("shake");
+      el.addEventListener("animationend", () => el.classList.remove("shake"), { once: true });
+    });
+    invalid = true;
+  }
+
+  if (invalid) return;
+
+  const btn = document.getElementById("vote-btn");
+  btn.disabled = true;
+  btn.classList.add("loading");
+
+  try {
+    const res = await fetch("/api/votar", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ codigo, candidato_id: selectedId }),
+    });
+    const data = await res.json();
+
+    if (data.exito) {
+      showMsg(true, data.mensaje);
+      launchConfetti();
+      /* Reiniciar formulario */
+      codigoEl.value = "";
+      selectedId = null;
+      document.querySelectorAll(".c-card").forEach(el => el.classList.remove("selected"));
+      loadResults();
+    } else {
+      showMsg(false, data.mensaje || "No se pudo registrar el voto.");
+    }
+  } catch (_) {
+    showMsg(false, "Error de conexión. Verifica la red e inténtalo de nuevo.");
+  } finally {
+    btn.disabled = false;
+    btn.classList.remove("loading");
+  }
+}
+
+/* ═══════════════════════════════════════════
+   MENSAJES
+═══════════════════════════════════════════ */
+function showMsg(ok, text) {
+  const wrap = document.getElementById("result-msg");
+  const box  = document.getElementById("msg-box");
+  document.getElementById("msg-icon").textContent = ok ? "✅" : "❌";
+  document.getElementById("msg-text").textContent = text;
+  box.className = "msg-box " + (ok ? "success" : "error");
+  wrap.classList.add("visible");
+  wrap.scrollIntoView({ behavior: "smooth", block: "nearest" });
+}
+
+function hideMsg() {
+  document.getElementById("result-msg").classList.remove("visible");
+}
+
+/* ═══════════════════════════════════════════
+   RESULTADOS
+═══════════════════════════════════════════ */
+async function loadResults() {
+  try {
+    const res = await fetch("/api/resultados");
+    if (!res.ok) throw new Error();
+    const data = await res.json();
+    renderResults(data);
+  } catch (_) { /* silencioso — se reintenta en 5s */ }
+}
+
+function renderResults(data) {
+  const list  = document.getElementById("results-list");
+  const total = data.total || 0;
+  document.getElementById("total-count").textContent = total;
+
+  if (!data.candidatos?.length) {
+    list.innerHTML = `<div class="results-empty">Sin votos registrados aún.</div>`;
+    return;
+  }
+
+  list.innerHTML = data.candidatos.map((c, i) => {
+    const pct = total > 0 ? Math.round((c.votos / total) * 100) : 0;
+    return `
+      <div class="r-row">
+        <span class="r-emoji">${c.emoji}</span>
+        <div>
+          <div class="r-name">
+            ${c.nombre}
+            ${i === 0 && c.votos > 0 ? '<span class="crown" title="Líder">👑</span>' : ""}
+          </div>
+          <div class="bar-track">
+            <div class="bar-fill" id="bar-${c.id}"></div>
+          </div>
+        </div>
+        <div class="r-stats">
+          <span class="r-count">${c.votos}</span>
+          <span class="r-pct">${pct}%</span>
+        </div>
+      </div>
+    `;
+  }).join("");
+
+  /* Animar barras con un microtick de delay para que el CSS transition funcione */
+  requestAnimationFrame(() => {
+    requestAnimationFrame(() => {
+      data.candidatos.forEach(c => {
+        const pct = total > 0 ? Math.round((c.votos / total) * 100) : 0;
+        const bar = document.getElementById("bar-" + c.id);
+        if (bar) bar.style.width = pct + "%";
+      });
+    });
+  });
+}
+
+/* ═══════════════════════════════════════════
+   CONFETTI
+═══════════════════════════════════════════ */
+function launchConfetti() {
+  if (confettiRunning) return;
+  confettiRunning = true;
+
+  const canvas = document.getElementById("confetti-canvas");
+  canvas.style.display = "block";
+  canvas.width  = window.innerWidth;
+  canvas.height = window.innerHeight;
+  const ctx = canvas.getContext("2d");
+
+  const COLORS = [
+    "#FFB300","#1A237E","#10B981","#EF4444",
+    "#8B5CF6","#EC4899","#ffffff","#FFD54F"
+  ];
+
+  const particles = Array.from({ length: 160 }, () => ({
+    x: Math.random() * canvas.width,
+    y: Math.random() * -canvas.height * 0.5,
+    w: Math.random() * 11 + 5,
+    h: Math.random() * 6  + 3,
+    color: COLORS[Math.floor(Math.random() * COLORS.length)],
+    vx: (Math.random() - 0.5) * 4.5,
+    vy: Math.random() * 3 + 1.5,
+    rot: Math.random() * 360,
+    rotV: (Math.random() - 0.5) * 12,
+    alpha: 1,
+  }));
+
+  let frame = 0;
+  const TOTAL = 210;
+
+  (function draw() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    particles.forEach(p => {
+      p.x   += p.vx;
+      p.y   += p.vy;
+      p.vy  += 0.08;
+      p.rot += p.rotV;
+      if (frame > TOTAL * 0.55) p.alpha -= 0.018;
+
+      ctx.save();
+      ctx.globalAlpha = Math.max(0, p.alpha);
+      ctx.translate(p.x, p.y);
+      ctx.rotate(p.rot * Math.PI / 180);
+      ctx.fillStyle = p.color;
+      ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+      ctx.restore();
+    });
+
+    if (++frame < TOTAL) {
+      requestAnimationFrame(draw);
+    } else {
+      canvas.style.display = "none";
+      confettiRunning = false;
+    }
+  })();
+}
+
+/* ═══════════════════════════════════════════
+   INIT
+═══════════════════════════════════════════ */
+document.addEventListener("DOMContentLoaded", () => {
+  loadCandidates();
+  loadResults();
+  /* Polling cada 5 segundos */
+  setInterval(loadResults, 5000);
+
+  /* Enter en el input dispara el voto */
+  document.getElementById("codigo-input").addEventListener("keydown", e => {
+    if (e.key === "Enter") submitVote();
+  });
+
+  /* Quitar error inline al escribir */
+  document.getElementById("codigo-input").addEventListener("input", () => {
+    document.getElementById("codigo-input").classList.remove("is-error");
+    document.getElementById("codigo-err").classList.remove("visible");
+  });
+});
+
+window.addEventListener("resize", () => {
+  const c = document.getElementById("confetti-canvas");
+  c.width  = window.innerWidth;
+  c.height = window.innerHeight;
+});
+</script>
+</body>
+</html>

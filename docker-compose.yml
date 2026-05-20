@@ -1,0 +1,102 @@
+version: '3.8'
+
+# ══════════════════════════════════════════════════════════════
+# Sistema de Votación Distribuido
+# Facultad de Ingeniería - USB Cali 2025
+# ══════════════════════════════════════════════════════════════
+
+services:
+
+  # ──────────────────────────────────────────
+  # 1. BASE DE DATOS
+  # ──────────────────────────────────────────
+  db:
+    image: postgres:15-alpine
+    container_name: voting_db
+    environment:
+      POSTGRES_DB:       ${POSTGRES_DB}
+      POSTGRES_USER:     ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    volumes:
+      # Script de inicialización (tablas + datos semilla)
+      - ./database/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+      # Volumen persistente para los datos
+      - postgres_data:/var/lib/postgresql/data
+    ports:
+      - "5433:5432"      # Puerto 5433 en host → 5432 interno (evita conflicto con PostgreSQL local)
+    healthcheck:
+      # Verifica que PostgreSQL acepta conexiones antes de arrancar el backend
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
+    networks:
+      - voting_net
+    restart: unless-stopped
+
+  # ──────────────────────────────────────────
+  # 2. BACKEND (API Flask)
+  # ──────────────────────────────────────────
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: voting_backend
+    environment:
+      POSTGRES_DB:       ${POSTGRES_DB}
+      POSTGRES_USER:     ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      DB_HOST:           ${DB_HOST}
+      DB_PORT:           ${DB_PORT}
+    depends_on:
+      db:
+        condition: service_healthy   # Espera a que la BD esté lista
+    healthcheck:
+      # Usa Python puro para no depender de curl/wget en la imagen slim
+      test: ["CMD", "python", "-c",
+             "import urllib.request; urllib.request.urlopen('http://localhost:5000/health')"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 15s
+    networks:
+      - voting_net
+    restart: unless-stopped
+
+  # ──────────────────────────────────────────
+  # 3. FRONTEND (Nginx + archivos estáticos)
+  # ──────────────────────────────────────────
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: voting_frontend
+    depends_on:
+      backend:
+        condition: service_healthy   # Espera a que el API esté lista
+    ports:
+      - "80:80"
+    healthcheck:
+      test: ["CMD", "wget", "-O-", "-q", "http://localhost/"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 5s
+    networks:
+      - voting_net
+    restart: unless-stopped
+
+# ──────────────────────────────────────────
+# VOLÚMENES Y REDES
+# ──────────────────────────────────────────
+volumes:
+  postgres_data:
+    # Volumen gestionado por Docker; los datos sobreviven a 'docker-compose down'
+    # Usa 'docker-compose down -v' para borrar también la BD.
+
+networks:
+  voting_net:
+    driver: bridge
+    # Red interna privada: los contenedores se comunican por nombre
+    # (ej. 'backend' puede alcanzar 'db' sin exponer el puerto 5432 al host)
